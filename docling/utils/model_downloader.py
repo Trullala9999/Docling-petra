@@ -21,6 +21,7 @@ from docling.models.easyocr_model import EasyOcrModel
 from docling.models.layout_model import LayoutModel
 from docling.models.picture_description_vlm_model import PictureDescriptionVlmModel
 from docling.models.rapid_ocr_model import RapidOcrModel
+from docling.models.suryaocr_model import SuryaOcrModel
 from docling.models.table_structure_model import TableStructureModel
 from docling.models.utils.hf_model_download import download_hf_model
 
@@ -43,6 +44,7 @@ def download_models(
     with_smoldocling_mlx: bool = False,
     with_granite_vision: bool = False,
     with_rapidocr: bool = True,
+    with_suryaocr: bool = True,
     with_easyocr: bool = False,
 ):
     if output_dir is None:
@@ -146,6 +148,12 @@ def download_models(
                 force=force,
                 progress=progress,
             )
+
+    if with_suryaocr:
+        _log.info("Downloading surya ocr models...")
+        SuryaOcrModel.download_models(
+            local_dir=output_dir / SuryaOcrModel._model_repo_folder,
+        )
 
     if with_easyocr:
         _log.info("Downloading easyocr models...")
