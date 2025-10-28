@@ -132,6 +132,23 @@ class RapidOcrOptions(OcrOptions):
     )
 
 
+class SuryaOcrOptions(OcrOptions):
+    """Options for the SuryaOCR engine."""
+
+    kind: ClassVar[Literal["suryaocr"]] = "suryaocr"
+    lang: List[str] = ["en"]
+
+    use_gpu: Optional[bool] = None
+
+    model_storage_directory: Optional[str] = None
+
+    download_enabled: bool = True
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
+
 class EasyOcrOptions(OcrOptions):
     """Options for the EasyOCR engine."""
 

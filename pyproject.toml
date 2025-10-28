@@ -73,6 +73,7 @@ dependencies = [
   # 'scipy (>=1.6.0,<1.14.0) ; python_version < "3.10"',
   "accelerate>=1.0.0,<2",
   "polyfactory>=2.22.2",
+  'surya-ocr(>=0.17.0) ; python_version >= "3.10" and sys_platform == "linux" and platform_machine == "x86_64"',
 ]
 
 [project.urls]
@@ -112,7 +113,7 @@ asr = [
 
 [dependency-groups]
 dev = [
-    "pre-commit~=3.7",
+    "pre-commit",
     "mypy~=1.10",
     "types-setuptools~=70.3",
     "pandas-stubs~=2.1",
