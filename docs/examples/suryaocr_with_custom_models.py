@@ -1,24 +1,24 @@
 # %% [markdown]
-# Use RapidOCR with custom ONNX models to OCR a PDF page and print Markdown.
+# Use SuryaOCR with Docling to OCR a PDF page and print Markdown.
 #
 # What this example does
-# - Downloads RapidOCR models from Hugging Face via ModelScope.
-# - Configures `RapidOcrOptions` with explicit det/rec/cls model paths.
-# - Runs the PDF pipeline with RapidOCR and prints Markdown output.
+# - Configures `SuryaOcrOptions` for OCR processing.
+# - Runs the PDF pipeline with SuryaOCR and prints Markdown output.
+# - Downloads SuryaOCR models from Hugging Face automatically when needed.
 #
 # Prerequisites
-# - Install Docling, `modelscope`, and have network access to download models.
-# - Ensure your environment can import `docling` and `modelscope`.
+# - Install Docling with OCR dependencies.
+# - Ensure your environment can import `docling`.
 #
 # How to run
-# - From the repo root: `python docs/examples/rapidocr_with_custom_models.py`.
+# - From the repo root: `python docs/examples/suryaocr_with_custom_models.py`.
 # - The script prints the recognized text as Markdown to stdout.
 #
 # Notes
-# - The default `source` points to an arXiv PDF URL; replace with a local path if desired.
-# - Model paths are derived from the downloaded snapshot directory.
-# - ModelScope caches downloads (typically under `~/.cache/modelscope`); set a proxy
-#   or pre-download models if running in a restricted network environment.
+# - The default `source` points to an EPA PDF URL; replace with a local path if desired.
+# - SuryaOCR models are downloaded automatically on first use.
+# - Models are cached (typically under `~/.cache/huggingface`); set HF_HOME
+#   environment variable or configure a proxy if running in a restricted network environment.
 
 # %%
 
@@ -34,8 +34,8 @@ def main():
     # Source document to convert
     source = "https://19january2021snapshot.epa.gov/sites/static/files/2016-02/documents/epa_sample_letter_sent_to_commissioners_dated_february_29_2015.pdf"
 
-    # Download SuryaOCR models from Hugging Face
-    print("Downloading SuryaOCR models")
+    # Configure SuryaOCR options
+    print("Configuring SuryaOCR options")
 
     ocr_options = SuryaOcrOptions()
 
@@ -43,7 +43,9 @@ def main():
         ocr_options=ocr_options,
     )
 
+    # Enable OCR processing
     pipeline_options.do_ocr = True
+
     # Convert the document
     converter = DocumentConverter(
         format_options={
