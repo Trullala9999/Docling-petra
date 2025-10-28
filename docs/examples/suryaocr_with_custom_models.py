@@ -22,8 +22,6 @@
 
 # %%
 
-import os
-
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.document import ConversionResult
 from docling.datamodel.pipeline_options import PdfPipelineOptions, SuryaOcrOptions
